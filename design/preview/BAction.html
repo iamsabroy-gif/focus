@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Focus B · Action</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#EEF0F4}
+a{color:#2F5BFF;text-decoration:none}a:hover{color:#1E3FC4}
+@keyframes bob{0%,100%{transform:rotateX(58deg) rotateZ(45deg) translateZ(18px)}50%{transform:rotateX(58deg) rotateZ(45deg) translateZ(30px)}}
+@keyframes shadow{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(.8);opacity:.3}}
+input{font:inherit}
+</style>
+
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #EEF0F4; color: #141823; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="padding: 56px 20px 0; display: flex; align-items: center; justify-content: space-between">
+    <a href="BSplit.html" aria-label="Back to parts" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141823"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <span style="height: 28px; padding: 0 12px; border-radius: 14px; background: #FFFFFF; font-size: 12px; font-weight: 700; color: #3A4152; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #2F5BFF"></span>Job switch · Resume</span>
+    <button aria-label="More options" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; color: #141823; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  </header>
+
+  <div style="padding: 12px 20px 0; display: flex; align-items: center; gap: 16px">
+    <!-- 3D: the block being placed hovers over its empty slot; closing drops it in -->
+    <div aria-hidden="true" style="position: relative; width: 104px; height: 104px; flex: none; perspective: 700px">
+      <div style="position: absolute; left: 50%; top: 62%; width: 52px; height: 52px; margin: -26px 0 0 -26px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(45deg)">
+        <div style="position: absolute; inset: 0; box-sizing: border-box; border: 2px dashed #9AA3B5; border-radius: 4px"></div>
+        <div style="position: absolute; inset: 4px; border-radius: 50%; background: #141823; filter: blur(6px); animation: shadow 3s ease-in-out infinite"></div>
+      </div>
+      <div style="position: absolute; left: 50%; top: 62%; width: 52px; height: 52px; margin: -26px 0 0 -26px; transform-style: preserve-3d; animation: bob 3s ease-in-out infinite">
+        <div style="position: absolute; inset: 0; transform: translateZ(52px); background: #FFB09C"></div>
+        <div style="position: absolute; inset: 0; transform-origin: bottom; transform: rotateX(-90deg); background: #FF5A36"></div>
+        <div style="position: absolute; inset: 0; transform-origin: right; transform: rotateY(90deg); background: #D63E1D"></div>
+      </div>
+    </div>
+    <div style="flex: 1; min-width: 0">
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.4px; line-height: 1.25">Draft resume summary</h1>
+      <p style="margin: 6px 0 0; font-size: 13px; color: #5B6375; line-height: 1.4">3 lines: what I do, what I've shipped, what I want next.</p>
+    </div>
+  </div>
+
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #3A4152">Remind me</h2>
+    <div style="display: flex; gap: 8px">
+      <button style="flex: 1; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; color: #3A4152; font-size: 13px; font-weight: 600; font-family: inherit">In 1 hour</button>
+      <button aria-pressed="true" style="flex: 1; height: 44px; border-radius: 14px; border: 0; background: #141823; color: #FFFFFF; font-size: 13px; font-weight: 700; font-family: inherit">6:00 PM</button>
+      <button style="flex: 1; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; color: #3A4152; font-size: 13px; font-weight: 600; font-family: inherit">Tomorrow</button>
+      <button aria-label="Pick a time" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #FFFFFF; color: #141823; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+    </div>
+    <p style="margin: 0; font-size: 12px; color: #5B6375">Repeats daily until you close it</p>
+  </div>
+
+  <section style="flex: 1; margin: 16px 20px 0; padding: 14px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px; min-height: 0">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #3A4152">Work log</h2>
+      <span style="font-size: 12px; color: #5B6375">3 notes</span>
+    </div>
+    <div style="align-self: flex-end; max-width: 82%; padding: 10px 12px; border-radius: 16px 16px 4px 16px; background: #EEF0F4">
+      <p style="margin: 0; font-size: 13px; line-height: 1.4">Tried 3 versions. Leading with "ships 0→1 products" reads strongest.</p>
+      <p style="margin: 4px 0 0; font-size: 11px; color: #5B6375; text-align: right">Yesterday 9:14 PM</p>
+    </div>
+    <div style="align-self: flex-end; max-width: 82%; padding: 10px 12px; border-radius: 16px 16px 4px 16px; background: #FFE7DF; border: 1px solid #FFC2B0">
+      <p style="margin: 0; font-size: 11px; font-weight: 700; color: #B83A1C; text-transform: uppercase; letter-spacing: 0.6px">Blocker</p>
+      <p style="margin: 2px 0 0; font-size: 13px; line-height: 1.4">Need numbers for the onboarding project. Asked Sam.</p>
+      <p style="margin: 4px 0 0; font-size: 11px; color: #8A4A38; text-align: right">Today 11:02 AM</p>
+    </div>
+    <div style="margin-top: auto; display: flex; gap: 8px">
+      <label for="b-log" style="position: absolute; left: -9999px">Add a note</label>
+      <input id="b-log" placeholder="Log progress or a blocker…" style="flex: 1; height: 44px; padding: 0 14px; border-radius: 22px; background: #EEF0F4; border: 0; color: #141823; font-size: 14px; outline: none">
+      <button aria-label="Add note" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #141823; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+  </section>
+
+  <div style="padding: 14px 20px 30px">
+    <a href="BDone.html" style="position: relative; height: 60px; border-radius: 30px; background: #141823; color: #FFFFFF; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">
+      <span aria-hidden="true" style="position: absolute; left: 6px; top: 6px; width: 48px; height: 48px; border-radius: 24px; background: #FF5A36; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      Slide to place this block
+    </a>
+  </div>
+</div>
+</body>
+</html>

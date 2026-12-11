@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Focus · Add a problem</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0B0E14}
+a{color:#5EEAD4;text-decoration:none}a:hover{color:#99F6E4}
+@keyframes spin{to{transform:rotateZ(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+input,textarea{font:inherit}
+</style>
+
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0E14; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="padding: 56px 20px 0; display: flex; align-items: center; justify-content: space-between">
+    <a href="Main.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 14px; background: #151A23; border: 1px solid #242B38; display: flex; align-items: center; justify-content: center; color: #E8ECF2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <span style="font-size: 13px; color: #9AA4B2">Step 1 of 2 · Name it</span>
+    <span style="width: 44px"></span>
+  </header>
+
+  <!-- Live 3D preview: the sphere grows with the weight slider and takes the category colour -->
+  <div aria-hidden="true" style="position: relative; height: 150px; perspective: 800px">
+    <div style="position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; transform: rotateX(72deg); transform-style: preserve-3d">
+      <div style="position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(167,139,250,0.35); animation: spin 24s linear infinite"></div>
+    </div>
+    <div style="position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #E9E2FF 0%, #A78BFA 28%, #5B3FC4 62%, #1E1446 100%); box-shadow: 0 24px 60px rgba(124,92,255,0.45), inset -14px -18px 30px rgba(0,0,0,0.45); animation: float 5s ease-in-out infinite"></div>
+    <span style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 12px; color: #9AA4B2">Your problem takes shape as you type</span>
+  </div>
+
+  <form style="flex: 1; padding: 12px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label for="p-title" style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">What's the problem?</label>
+      <input id="p-title" value="Prepare for a job switch" style="height: 52px; padding: 0 16px; border-radius: 14px; background: #151A23; border: 1px solid #5EEAD4; color: #E8ECF2; font-size: 16px; outline: none">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label for="p-why" style="font-size: 13px; font-weight: 600; color: #C9D1DC">Why does it matter? <span style="font-weight: 400; color: #9AA4B2">(optional)</span></label>
+      <textarea id="p-why" rows="2" style="padding: 12px 16px; border-radius: 14px; background: #151A23; border: 1px solid #242B38; color: #E8ECF2; font-size: 15px; resize: none; line-height: 1.4">Current role has stopped growing me. Want a product role by March.</textarea>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <label for="p-weight" style="font-size: 13px; font-weight: 600; color: #C9D1DC">How heavy does it feel?</label>
+        <span style="font-size: 13px; color: #C4B5FD; font-weight: 600">Heavy</span>
+      </div>
+      <input id="p-weight" type="range" min="1" max="5" value="4" style="width: 100%; accent-color: #A78BFA; margin: 0; height: 24px">
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #9AA4B2"><span>Light</span><span>Crushing</span></div>
+    </div>
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+      <legend style="font-size: 13px; font-weight: 600; color: #C9D1DC; padding: 0; margin-bottom: 10px">Area of life</legend>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" aria-pressed="true" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #A78BFA; background: rgba(167,139,250,0.16); color: #DDD3FF; font-size: 13px; font-weight: 600">Career</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #242B38; background: #151A23; color: #C9D1DC; font-size: 13px">Money</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #242B38; background: #151A23; color: #C9D1DC; font-size: 13px">Health</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #242B38; background: #151A23; color: #C9D1DC; font-size: 13px">Relationships</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #242B38; background: #151A23; color: #C9D1DC; font-size: 13px">Home</button>
+      </div>
+    </fieldset>
+    <div style="display: flex; gap: 10px">
+      <button type="button" style="flex: 1; height: 48px; border-radius: 14px; border: 1px solid #242B38; background: #151A23; color: #E8ECF2; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Target: 31 Mar</button>
+      <button type="button" style="flex: 1; height: 48px; border-radius: 14px; border: 1px solid #242B38; background: #151A23; color: #E8ECF2; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Weekly check-in</button>
+    </div>
+  </form>
+
+  <div style="padding: 12px 20px 30px">
+    <a href="Breakdown.html" style="height: 56px; border-radius: 18px; background: #5EEAD4; color: #04201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px">
+      Break it down
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Focus · Problem space</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0B0E14}
+a{color:#5EEAD4;text-decoration:none}a:hover{color:#99F6E4}
+@keyframes spin{to{transform:rotateZ(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes tilt{0%,100%{transform:rotateX(64deg) rotateY(-6deg)}50%{transform:rotateX(70deg) rotateY(6deg)}}
+</style>
+
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B0E14; color: #E8ECF2; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="padding: 56px 24px 0; display: flex; justify-content: space-between; align-items: flex-start">
+    <div>
+      <p style="margin: 0; font-size: 13px; color: #9AA4B2">Thursday, 11 Dec</p>
+      <h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.5px">Your problem space</h1>
+    </div>
+    <a href="Alerts.html" aria-label="Alerts, 2 due today" style="position: relative; width: 44px; height: 44px; border-radius: 14px; background: #151A23; border: 1px solid #242B38; display: flex; align-items: center; justify-content: center; color: #E8ECF2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+      <span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: #F5B544; color: #1A1200; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+    </a>
+  </header>
+
+  <!-- 3D problem space: each sphere is one problem, size = how heavy it feels, teal fill = progress -->
+  <div aria-hidden="true" style="position: relative; height: 240px; perspective: 900px; margin-top: 4px">
+    <div style="position: absolute; left: 50%; top: 52%; width: 330px; height: 330px; margin: -165px 0 0 -165px; transform-style: preserve-3d; animation: tilt 9s ease-in-out infinite">
+      <div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(94,234,212,0.18); animation: spin 60s linear infinite"></div>
+      <div style="position: absolute; inset: 55px; border-radius: 50%; border: 1px dashed rgba(167,139,250,0.25); animation: spin 40s linear infinite reverse"></div>
+    </div>
+    <a href="Breakdown.html" style="position: absolute; left: 132px; top: 40px; width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #E9E2FF 0%, #A78BFA 28%, #5B3FC4 62%, #1E1446 100%); box-shadow: 0 24px 60px rgba(124,92,255,0.45), inset -14px -18px 30px rgba(0,0,0,0.45); animation: float 6s ease-in-out infinite"></a>
+    <div style="position: absolute; left: 34px; top: 135px; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #FFF1D6 0%, #F5B544 30%, #B06A0E 66%, #3A2003 100%); box-shadow: 0 18px 40px rgba(245,181,68,0.35), inset -8px -10px 18px rgba(0,0,0,0.45); animation: float 7s ease-in-out -2s infinite"></div>
+    <div style="position: absolute; left: 288px; top: 112px; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #E0FFF9 0%, #5EEAD4 30%, #0F8A7A 66%, #032621 100%); box-shadow: 0 16px 36px rgba(94,234,212,0.35), inset -6px -8px 14px rgba(0,0,0,0.45); animation: float 5s ease-in-out -1s infinite"></div>
+    <span style="position: absolute; left: 140px; top: 180px; width: 112px; text-align: center; font-size: 12px; color: #C4B5FD; font-weight: 600">Job switch · 40%</span>
+    <span style="position: absolute; left: 14px; top: 218px; width: 116px; text-align: center; font-size: 12px; color: #F5C97A; font-weight: 600">Debt · 15%</span>
+    <span style="position: absolute; left: 268px; top: 178px; width: 98px; text-align: center; font-size: 12px; color: #7BEFDC; font-weight: 600">Sleep · 70%</span>
+  </div>
+
+  <section style="flex: 1; padding: 8px 20px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">In orbit</h2>
+      <span style="font-size: 13px; color: #9AA4B2">Sorted by weight</span>
+    </div>
+    <a href="Breakdown.html" style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: #151A23; border: 1px solid #242B38; color: #E8ECF2">
+      <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #E9E2FF, #A78BFA 35%, #3B2785 90%)"></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-weight: 600; font-size: 15px">Prepare for a job switch</span>
+        <span style="font-size: 12px; color: #9AA4B2">Next: Draft resume summary · due today</span>
+        <span style="height: 4px; border-radius: 2px; background: #242B38; display: block"><span style="display: block; width: 40%; height: 4px; border-radius: 2px; background: #5EEAD4"></span></span>
+      </span>
+    </a>
+    <div style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: #151A23; border: 1px solid #242B38">
+      <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #FFF1D6, #F5B544 35%, #6B3E05 90%)"></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-weight: 600; font-size: 15px">Pay off credit card debt</span>
+        <span style="font-size: 12px; color: #F5C97A">1 action overdue · Call bank about rate</span>
+        <span style="height: 4px; border-radius: 2px; background: #242B38; display: block"><span style="display: block; width: 15%; height: 4px; border-radius: 2px; background: #5EEAD4"></span></span>
+      </span>
+    </div>
+    <div style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: #151A23; border: 1px solid #242B38">
+      <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #E0FFF9, #5EEAD4 35%, #0A5047 90%)"></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-weight: 600; font-size: 15px">Fix my sleep schedule</span>
+        <span style="font-size: 12px; color: #9AA4B2">Next: Phone out of bedroom · 10:30 PM</span>
+        <span style="height: 4px; border-radius: 2px; background: #242B38; display: block"><span style="display: block; width: 70%; height: 4px; border-radius: 2px; background: #5EEAD4"></span></span>
+      </span>
+    </div>
+  </section>
+
+  <a href="NewProblem.html" style="position: absolute; right: 20px; bottom: 100px; height: 52px; padding: 0 20px; border-radius: 26px; background: #5EEAD4; color: #04201C; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; box-shadow: 0 12px 30px rgba(94,234,212,0.35)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    New problem
+  </a>
+
+  <nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; padding: 10px 28px 0; box-sizing: border-box; background: #0F131B; border-top: 1px solid #1C2230; display: flex; justify-content: space-between">
+    <a href="Main.html" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5EEAD4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4"/></svg>Space</a>
+    <a href="Breakdown.html" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #9AA4B2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Actions</a>
+    <a href="Alerts.html" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #9AA4B2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Alerts</a>
+    <a href="Solved.html" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #9AA4B2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Solved</a>
+  </nav>
+</div>
+</body>
+</html>

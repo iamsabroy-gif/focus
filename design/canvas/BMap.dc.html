@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Focus B · Map, ongoing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#EEF0F4}
+a{color:#2F5BFF;text-decoration:none}a:hover{color:#1E3FC4}
+@keyframes drift{0%,100%{transform:rotateX(32deg) rotateZ(-3deg)}50%{transform:rotateX(36deg) rotateZ(3deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,54,0.55)}50%{box-shadow:0 0 0 7px rgba(255,90,54,0)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #EEF0F4; color: #141823; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.5px">Map</h1>
+      <span style="font-size: 13px; font-weight: 600; color: #5B6375">How each problem breaks down</span>
+    </div>
+    <div role="tablist" aria-label="Which problems" style="display: flex; padding: 4px; border-radius: 24px; background: #FFFFFF">
+      <a role="tab" aria-selected="true" href="BMap.dc.html" style="flex: 1; height: 40px; border-radius: 20px; background: #141823; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px">Ongoing <span style="font-size: 12px; color: #B9C0CE">3</span></a>
+      <a role="tab" aria-selected="false" href="BMapDone.dc.html" style="flex: 1; height: 40px; border-radius: 20px; color: #3A4152; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px">Finished <span style="font-size: 12px; color: #5B6375">4</span></a>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button aria-pressed="true" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 2px solid #2F5BFF; background: #FFFFFF; color: #141823; font-size: 13px; font-weight: 700; font-family: inherit; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #2F5BFF"></span>Job switch</button>
+      <button aria-pressed="false" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 0; background: #FFFFFF; color: #3A4152; font-size: 13px; font-weight: 600; font-family: inherit; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #FF5A36"></span>Debt</button>
+      <button aria-pressed="false" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 0; background: #FFFFFF; color: #3A4152; font-size: 13px; font-weight: 600; font-family: inherit; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: #0E9F6E"></span>Sleep</button>
+    </div>
+  </header>
+
+  <!-- 3D breakdown map: a tilted board. Problem → parts → actions. Closed actions stand up as blocks; open ones lie flat as dashed tiles. -->
+  <div style="position: relative; height: 300px; perspective: 900px; margin-top: 4px">
+    <div style="position: absolute; left: 20px; top: 0; width: 350px; height: 290px; border-radius: 22px; background-color: #FFFFFF; background-image: radial-gradient(#DDE2EA 1.2px, transparent 1.2px); background-size: 18px 18px; transform-origin: 50% 60%; transform-style: preserve-3d; transform: rotateX(34deg); animation: drift 12s ease-in-out infinite; box-shadow: 0 30px 50px rgba(20,24,35,0.12)">
+      <svg aria-hidden="true" width="350" height="290" viewBox="0 0 350 290" style="position: absolute; inset: 0" fill="none" stroke-width="2.5" stroke-linecap="round">
+        <path d="M96 145 C 122 145, 118 52, 142 52" stroke="#2F5BFF"/>
+        <path d="M96 145 C 122 145, 118 145, 142 145" stroke="#0E9F6E"/>
+        <path d="M96 145 C 122 145, 118 238, 142 238" stroke="#B7BECB" stroke-dasharray="5 6"/>
+      </svg>
+      <!-- root: the problem -->
+      <div style="position: absolute; left: 14px; top: 112px; width: 82px; height: 66px; box-sizing: border-box; padding: 8px; border-radius: 14px; background: #2F5BFF; color: #FFFFFF; transform: translateZ(22px); box-shadow: 0 16px 22px rgba(47,91,255,0.35); display: flex; flex-direction: column; justify-content: space-between">
+        <span style="font-size: 12px; font-weight: 700; line-height: 1.2">Job switch</span>
+        <span style="font-size: 11px; font-weight: 700; color: #D3DCFF">4 / 10</span>
+      </div>
+      <!-- parts -->
+      <sc-for list="{{parts}}" as="p" hint-placeholder-count="3">
+        <div style="position: absolute; left: 142px; top: {{p.t}}px; width: 108px; height: 44px; box-sizing: border-box; padding: 6px 10px; border-radius: 12px; background: {{p.bg}}; border: 2px {{p.line}} {{p.edge}}; transform: translateZ(12px); box-shadow: {{p.shadow}}; display: flex; flex-direction: column; justify-content: center; gap: 1px">
+          <span style="font-size: 12px; font-weight: 700; color: {{p.ink}}">{{p.name}}</span>
+          <span style="font-size: 11px; font-weight: 600; color: {{p.sub}}">{{p.count}}</span>
+        </div>
+      </sc-for>
+      <!-- actions -->
+      <sc-for list="{{acts}}" as="a" hint-placeholder-count="10">
+        <div style="position: absolute; left: {{a.l}}px; top: {{a.t}}px; width: 18px; height: 18px; transform-style: preserve-3d">
+          <div style="position: absolute; inset: 0; box-sizing: border-box; border-radius: 3px; transform: translateZ({{a.h}}px); background: {{a.top}}; border: 1.5px {{a.line}} {{a.edge}}; animation: {{a.anim}}"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{a.h}}px; transform-origin: bottom; transform: rotateX(-90deg); background: {{a.front}}"></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <section style="padding: 4px 20px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; gap: 14px; font-size: 11px; font-weight: 700; color: #3A4152">
+      <span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span>Closed</span>
+      <span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #FF5A36"></span>Now</span>
+      <span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 2px; border: 1.5px dashed #7D879A"></span>Open</span>
+      <span style="display: flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #141823"></span>Blocked</span>
+    </div>
+    <a href="BAction.dc.html" style="padding: 12px 14px; border-radius: 18px; background: #FFFFFF; color: #141823; display: flex; align-items: center; gap: 12px">
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #B83A1C">Next on the path</span>
+        <span style="font-size: 14px; font-weight: 700">Draft resume summary → Ask Sam</span>
+        <span style="font-size: 12px; color: #5B6375">Interviews can't start until Resume is done</span>
+      </span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141823" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <nav aria-label="Main" style="margin-top: auto; height: 84px; padding: 12px 40px 0; box-sizing: border-box; display: flex; justify-content: space-between">
+    <a href="BHome.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5B6375"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Build</a>
+    <a href="BToday.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5B6375"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</a>
+    <a href="BMap.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #141823"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 12h3M12 6v12M12 6h3M12 18h3"/></svg>Map</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const parts = [
+      { name: 'Resume', count: '1 of 4 · doing', t: 30, acts: ['done', 'now', 'blocked', 'open'], tone: 'live' },
+      { name: 'Network', count: '2 of 2 · done', t: 123, acts: ['done', 'done'], tone: 'done' },
+      { name: 'Interviews', count: '0 of 4 · waiting', t: 216, acts: ['open', 'open', 'open', 'open'], tone: 'wait' }
+    ];
+    const tone = {
+      live: { bg: '#FFFFFF', line: 'solid', edge: '#2F5BFF', ink: '#141823', sub: '#2F5BFF', shadow: '0 10px 16px rgba(20,24,35,0.12)' },
+      done: { bg: '#0E9F6E', line: 'solid', edge: '#0E9F6E', ink: '#FFFFFF', sub: '#D2F5E8', shadow: '0 10px 16px rgba(14,159,110,0.3)' },
+      wait: { bg: '#F4F6F9', line: 'dashed', edge: '#B7BECB', ink: '#3A4152', sub: '#5B6375', shadow: 'none' }
+    };
+    const look = {
+      done: { h: 14, top: '#8FA6FF', front: '#2F5BFF', line: 'solid', edge: '#2F5BFF', anim: 'none' },
+      doneG: { h: 14, top: '#7FE3BE', front: '#0E9F6E', line: 'solid', edge: '#0E9F6E', anim: 'none' },
+      now: { h: 8, top: '#FF5A36', front: '#D63E1D', line: 'solid', edge: '#FF5A36', anim: 'pulse 1.6s ease-in-out infinite' },
+      blocked: { h: 4, top: '#141823', front: '#000000', line: 'solid', edge: '#141823', anim: 'none' },
+      open: { h: 0, top: 'transparent', front: 'transparent', line: 'dashed', edge: '#7D879A', anim: 'none' }
+    };
+    const acts = [];
+    parts.forEach((p) => {
+      p.acts.forEach((st, i) => {
+        const key = st === 'done' && p.tone === 'done' ? 'doneG' : st;
+        acts.push({ l: 260 + (i % 4) * 21, t: p.t + 13, ...look[key] });
+      });
+    });
+    return { parts: parts.map((p) => ({ ...p, ...tone[p.tone] })), acts };
+  }
+}
+</script>
+</body>
+</html>

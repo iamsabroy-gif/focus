@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Focus B · Map, finished</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#EEF0F4}
+a{color:#2F5BFF;text-decoration:none}a:hover{color:#1E3FC4}
+@keyframes sway{0%,100%{transform:rotateX(58deg) rotateZ(38deg)}50%{transform:rotateX(58deg) rotateZ(52deg)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #EEF0F4; color: #141823; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.5px">Map</h1>
+      <span style="font-size: 13px; font-weight: 600; color: #5B6375">31 blocks placed this year</span>
+    </div>
+    <div role="tablist" aria-label="Which problems" style="display: flex; padding: 4px; border-radius: 24px; background: #FFFFFF">
+      <a role="tab" aria-selected="false" href="BMap.dc.html" style="flex: 1; height: 40px; border-radius: 20px; color: #3A4152; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px">Ongoing <span style="font-size: 12px; color: #5B6375">3</span></a>
+      <a role="tab" aria-selected="true" href="BMapDone.dc.html" style="flex: 1; height: 40px; border-radius: 20px; background: #0E9F6E; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px">Finished <span style="font-size: 12px; color: #D2F5E8">4</span></a>
+    </div>
+  </header>
+
+  <!-- 3D skyline: every finished problem stays standing as a solid tower; height = blocks it took -->
+  <div aria-hidden="true" style="position: relative; height: 240px; perspective: 1200px">
+    <div style="position: absolute; left: 50%; top: 72%; width: 120px; height: 120px; margin: -60px 0 0 -60px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(45deg); animation: sway 14s ease-in-out infinite">
+      <div style="position: absolute; inset: -10px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 30px 60px rgba(20,24,35,0.12)"></div>
+      <sc-for list="{{blocks}}" as="b" hint-placeholder-count="16">
+        <div style="position: absolute; left: {{b.l}}px; top: {{b.t}}px; width: 24px; height: 24px; transform-style: preserve-3d; transform: translateZ({{b.z}}px)">
+          <div style="position: absolute; inset: 0; box-sizing: border-box; transform: translateZ(24px); background: {{b.top}}; border: 1px solid rgba(255,255,255,0.4)"></div>
+          <div style="position: absolute; inset: 0; box-sizing: border-box; transform-origin: bottom; transform: rotateX(-90deg); background: {{b.front}}; border: 1px solid rgba(255,255,255,0.4)"></div>
+          <div style="position: absolute; inset: 0; box-sizing: border-box; transform-origin: right; transform: rotateY(90deg); background: {{b.side}}; border: 1px solid rgba(255,255,255,0.4)"></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <section style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px">
+    <div style="padding: 14px 16px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700">Prepare for a job switch</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B6375">38 days</span>
+      </div>
+      <ul aria-label="Breakdown" style="margin: 0; padding: 0 0 0 4px; list-style: none; display: flex; flex-direction: column; gap: 6px; border-left: 2px solid #E3E7EE">
+        <li style="padding-left: 12px; display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="flex: 1; font-weight: 600">Resume</span><span aria-label="4 of 4 closed" style="display: flex; gap: 3px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span></span></li>
+        <li style="padding-left: 12px; display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="flex: 1; font-weight: 600">Network</span><span aria-label="2 of 2 closed" style="display: flex; gap: 3px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span></span></li>
+        <li style="padding-left: 12px; display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="flex: 1; font-weight: 600">Interviews</span><span aria-label="4 of 4 closed" style="display: flex; gap: 3px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: #2F5BFF"></span></span></li>
+      </ul>
+      <p style="margin: 0; padding: 10px 12px; border-radius: 12px; background: #EEF0F4; font-size: 13px; line-height: 1.4; color: #3A4152">"Feedback early beats polishing alone."</p>
+    </div>
+    <div style="padding: 12px 16px; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; gap: 10px">
+      <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #FF5A36"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Move to a new flat</span><span style="font-size: 12px; color: #5B6375">3 parts · 9 blocks · Oct</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6375" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div style="padding: 12px 16px; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; gap: 10px">
+      <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #0E9F6E"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Get back to running</span><span style="font-size: 12px; color: #5B6375">2 parts · 7 blocks · Aug</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6375" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <nav aria-label="Main" style="margin-top: auto; height: 84px; padding: 12px 40px 0; box-sizing: border-box; display: flex; justify-content: space-between">
+    <a href="BHome.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5B6375"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Build</a>
+    <a href="BToday.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5B6375"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</a>
+    <a href="BMap.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #141823"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 12h3M12 6v12M12 6h3M12 18h3"/></svg>Map</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pal = {
+      blue: ['#8FA6FF', '#2F5BFF', '#1E3FC4'],
+      coral: ['#FFB09C', '#FF5A36', '#D63E1D'],
+      green: ['#7FE3BE', '#0E9F6E', '#08734F'],
+      ink: ['#9AA3B5', '#3A4152', '#141823']
+    };
+    // finished towers, 1 cell each, height = blocks / 2 (rounded up)
+    const towers = [
+      { x: 0, y: 0, h: 5, hue: 'blue' },
+      { x: 3, y: 0, h: 4, hue: 'coral' },
+      { x: 0, y: 3, h: 3, hue: 'green' },
+      { x: 3, y: 3, h: 2, hue: 'ink' }
+    ];
+    const blocks = [];
+    towers.forEach((tw) => {
+      for (let z = 0; z < tw.h; z++) {
+        const [top, front, side] = pal[tw.hue];
+        blocks.push({ l: tw.x * 32, t: tw.y * 32, z: z * 24, top, front, side });
+      }
+    });
+    return { blocks };
+  }
+}
+</script>
+</body>
+</html>

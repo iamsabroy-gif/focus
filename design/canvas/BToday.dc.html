@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Focus B · Today and alerts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#EEF0F4}
+a{color:#2F5BFF;text-decoration:none}a:hover{color:#1E3FC4}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #EEF0F4; color: #141823; font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="padding: 56px 24px 0">
+    <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.5px">Today</h1>
+    <p style="margin: 4px 0 0; font-size: 13px; color: #5B6375; font-weight: 600">1 overdue · 3 alerts left · 4:05 PM now</p>
+  </header>
+
+  <!-- 3D day ribbon: the day lies flat like a runway; each alert stands on it as a block at its time -->
+  <div aria-hidden="true" style="position: relative; height: 196px; perspective: 700px">
+    <div style="position: absolute; left: 20px; right: 20px; top: 26px; height: 156px; border-radius: 18px; background: #FFFFFF; transform-origin: 50% 100%; transform: rotateX(42deg); transform-style: preserve-3d; box-shadow: 0 20px 40px rgba(20,24,35,0.10)">
+      <sc-for list="{{ticks}}" as="t" hint-placeholder-count="7">
+        <div style="position: absolute; left: {{t.l}}px; top: 0; bottom: 0; width: 1px; background: #E3E7EE"></div>
+        <span style="position: absolute; left: {{t.lx}}px; bottom: 10px; width: 40px; text-align: center; font-size: 15px; font-weight: 700; color: #5B6375">{{t.label}}</span>
+      </sc-for>
+      <div style="position: absolute; left: 175px; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #141823"></div>
+      <span style="position: absolute; left: 160px; top: 8px; height: 22px; padding: 0 8px; border-radius: 11px; background: #141823; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center">Now</span>
+      <sc-for list="{{pins}}" as="p" hint-placeholder-count="4">
+        <div style="position: absolute; left: {{p.l}}px; top: 60px; width: 32px; height: 32px; transform-style: preserve-3d">
+          <div style="position: absolute; inset: 0; transform: translateZ({{p.h}}px); background: {{p.top}}"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{p.h}}px; transform-origin: bottom; transform: rotateX(-90deg); background: {{p.front}}"></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <section style="flex: 1; padding: 16px 20px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="padding: 16px; border-radius: 22px; background: #141823; color: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #FF9A80">
+        <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: #FF5A36; animation: pulse 1.4s ease-in-out infinite"></span>Overdue since yesterday
+      </div>
+      <div>
+        <p style="margin: 0; font-size: 17px; font-weight: 700">Call bank about a lower rate</p>
+        <p style="margin: 3px 0 0; font-size: 13px; color: #B9C0CE">Credit card debt · Lower interest</p>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button style="flex: 1; height: 44px; border-radius: 22px; border: 0; background: #FF5A36; color: #FFFFFF; font-size: 14px; font-weight: 700; font-family: inherit">Done</button>
+        <button style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #3A4152; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 600; font-family: inherit">+1 hour</button>
+        <button style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #3A4152; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 600; font-family: inherit">Tomorrow</button>
+      </div>
+    </div>
+
+    <h2 style="margin: 6px 0 0; font-size: 13px; font-weight: 700; color: #3A4152">Later today</h2>
+    <a href="BAction.dc.html" style="padding: 12px 16px; border-radius: 20px; background: #FFFFFF; color: #141823; display: flex; align-items: center; gap: 12px">
+      <span style="width: 52px; font-size: 15px; font-weight: 700">6:00</span>
+      <span aria-hidden="true" style="width: 10px; height: 10px; flex: none; border-radius: 2px; background: #2F5BFF"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; font-weight: 700">Draft resume summary</span>
+        <span style="font-size: 12px; color: #B83A1C; font-weight: 600">1 blocker logged</span>
+      </span>
+    </a>
+    <div style="padding: 12px 16px; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; gap: 12px">
+      <span style="width: 52px; font-size: 15px; font-weight: 700">10:30</span>
+      <span aria-hidden="true" style="width: 10px; height: 10px; flex: none; border-radius: 2px; background: #0E9F6E"></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; font-weight: 700">Phone out of bedroom</span>
+        <span style="font-size: 12px; color: #5B6375">Sleep · every night</span>
+      </span>
+    </div>
+    <div style="padding: 12px 16px; border-radius: 20px; border: 2px dashed #B7BECB; display: flex; align-items: center; gap: 12px">
+      <span style="width: 52px; font-size: 15px; font-weight: 700; color: #5B6375">Sun</span>
+      <span style="flex: 1; font-size: 13px; color: #3A4152; font-weight: 600">Weekly look at all three problems</span>
+    </div>
+  </section>
+
+  <nav aria-label="Main" style="height: 84px; padding: 12px 40px 0; box-sizing: border-box; display: flex; justify-content: space-between">
+    <a href="BHome.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5B6375"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Build</a>
+    <a href="BToday.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #141823"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</a>
+    <a href="BMap.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5B6375"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 12h3M12 6v12M12 6h3M12 18h3"/></svg>Map</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // ribbon is 350px wide; 9 AM at 0 to 11 PM at 350 (25px per hour)
+    const x = (h) => Math.round((h - 9) * 25);
+    const ticks = [9, 12, 15, 18, 21].map((h) => ({ l: x(h), lx: Math.min(310, Math.max(4, x(h) - 20)), label: h > 12 ? (h - 12) + 'p' : (h === 12 ? '12p' : h + 'a') }));
+    const pins = [
+      { h: 9.8, hgt: 56, c: ['#FFB09C', '#FF5A36'] },
+      { h: 18, hgt: 44, c: ['#8FA6FF', '#2F5BFF'] },
+      { h: 22.2, hgt: 32, c: ['#7FE3BE', '#0E9F6E'] }
+    ].map((p) => ({ l: x(p.h) - 16, h: p.hgt, top: p.c[0], front: p.c[1] }));
+    return { ticks, pins };
+  }
+}
+</script>
+</body>
+</html>

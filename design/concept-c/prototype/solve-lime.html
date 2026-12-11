@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Focus C · Solve (working prototype) · lime</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0F1012}
+a{color:#C6F432}a:hover{color:#E3FF8A}
+input,textarea,button{font:inherit}
+button{cursor:pointer}
+input::placeholder,textarea::placeholder{color:#7E8490}
+.scroll::-webkit-scrollbar{display:none}
+</style>
+
+<style>html,body{margin:0}#dc-root{width:390px;margin:0 auto}</style>
+</head>
+<body>
+<!-- Standalone build of a design component: open in any browser. Generated from CSolve.dc.html. -->
+<template id="dc-template">
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: {{T.bg}}; color: {{T.text}}; font-family: Sora, system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <header style="padding: 56px 20px 0; display: flex; justify-content: space-between; align-items: center">
+        <div>
+          <p style="margin: 0; font-size: 12px; color: {{T.muted}}">{{openCount}} open · {{doneCount}} solved</p>
+          <h1 style="margin: 2px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.6px">Solve</h1>
+        </div>
+        <button onClick="{{goAlerts}}" aria-label="Alerts" style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid {{T.border}}; background: {{T.surface}}; color: {{T.text}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          <span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: {{T.alert}}; color: {{T.alertInk}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{alertCount}}</span>
+        </button>
+      </header>
+
+      <div onPointerDown="{{dragStart}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerLeave="{{dragEnd}}" style="position: relative; height: 230px; flex: none; touch-action: none; cursor: grab">
+        <svg aria-hidden="true" width="390" height="230" style="position: absolute; inset: 0">
+          <ellipse cx="195" cy="120" rx="130" ry="34" fill="none" stroke="{{T.border}}" stroke-width="1.5" stroke-dasharray="4 6"></ellipse>
+        </svg>
+        <sc-for list="{{homeNodes}}" as="n" hint-placeholder-count="3">
+          <button onClick="{{n.tap}}" aria-label="{{n.label}}" style="position: absolute; left: {{n.x}}px; top: {{n.y}}px; width: {{n.d}}px; height: {{n.d}}px; margin: -{{n.h}}px 0 0 -{{n.h}}px; padding: 0; border-radius: 50%; border: 0; z-index: {{n.zi}}; background: {{n.bg}}; opacity: {{n.op}}; box-shadow: {{n.glow}}"></button>
+          <span style="position: absolute; left: {{n.x}}px; top: {{n.ly}}px; width: 120px; margin-left: -60px; text-align: center; z-index: {{n.zi}}; font-size: 11px; font-weight: 600; color: {{T.chipInk}}; opacity: {{n.op}}; pointer-events: none">{{n.label}}</span>
+        </sc-for>
+        <p style="position: absolute; left: 0; right: 0; bottom: 2px; margin: 0; text-align: center; font-size: 11px; color: {{T.faint}}">Drag to spin · tap a problem</p>
+      </div>
+
+      <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 0; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{openProblems}}" as="p" hint-placeholder-count="3">
+          <button onClick="{{p.open}}" style="text-align: left; padding: 14px; border-radius: 18px; border: 1px solid {{T.border}}; background: {{T.surface}}; color: {{T.text}}; display: flex; flex-direction: column; gap: 8px">
+            <span style="display: flex; justify-content: space-between; gap: 10px; width: 100%">
+              <span style="font-size: 15px; font-weight: 600">{{p.title}}</span>
+              <span style="font-size: 12px; font-weight: 700; color: {{p.color}}">{{p.done}}/{{p.total}}</span>
+            </span>
+            <span style="display: block; width: 100%; height: 4px; border-radius: 2px; background: {{T.border}}"><span style="display: block; width: {{p.pct}}%; height: 4px; border-radius: 2px; background: {{p.color}}"></span></span>
+            <span style="font-size: 12px; color: {{T.muted}}">{{p.next}}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{hasSolved}}" hint-placeholder-val="{{true}}">
+          <p style="margin: 6px 0 0; font-size: 12px; font-weight: 600; color: {{T.muted}}">Solved</p>
+          <sc-for list="{{solvedProblems}}" as="p" hint-placeholder-count="1">
+            <button onClick="{{p.open}}" style="text-align: left; padding: 12px 14px; border-radius: 16px; border: 1px dashed {{T.border}}; background: transparent; color: {{T.muted}}; font-size: 14px; display: flex; justify-content: space-between">
+              <span>{{p.title}}</span><span style="color: {{T.accent}}; font-weight: 700">Solved</span>
+            </button>
+          </sc-for>
+        </sc-if>
+      </div>
+
+      <div style="padding: 12px 20px 30px; display: flex; gap: 8px; border-top: 1px solid {{T.divider}}">
+        <label for="c-new" style="position: absolute; left: -9999px">Name a problem</label>
+        <input id="c-new" value="{{draftProblem}}" onChange="{{setDraftProblem}}" placeholder="Name a problem…" style="flex: 1; height: 52px; padding: 0 16px; border-radius: 16px; border: 1px solid {{T.border}}; background: {{T.surface}}; color: {{T.text}}; font-size: 15px; outline: none">
+        <button onClick="{{addProblem}}" style="height: 52px; padding: 0 18px; border-radius: 16px; border: 0; background: {{T.accent}}; color: {{T.accentInk}}; font-size: 15px; font-weight: 700">Add</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ PROBLEM: 3D solution graph + parts with solutions ============ -->
+  <sc-if value="{{isProblem}}" hint-placeholder-val="{{false}}">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <header style="padding: 56px 20px 0; display: flex; align-items: center; gap: 12px">
+        <button onClick="{{goHome}}" aria-label="Back to all problems" style="width: 44px; height: 44px; flex: none; border-radius: 14px; border: 1px solid {{T.border}}; background: {{T.surface}}; color: {{T.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div style="flex: 1; min-width: 0">
+          <h1 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cur.title}}</h1>
+          <p style="margin: 2px 0 0; font-size: 12px; color: {{T.muted}}">{{cur.partsLabel}} · {{cur.done}} of {{cur.total}} actions done</p>
+        </div>
+      </header>
+
+      <div onPointerDown="{{dragStart}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerLeave="{{dragEnd}}" style="position: relative; height: 232px; flex: none; touch-action: none; cursor: grab">
+        <sc-for list="{{gLines}}" as="ln" hint-placeholder-count="8">
+          <span aria-hidden="true" style="position: absolute; left: {{ln.x1}}px; top: {{ln.y1}}px; width: {{ln.len}}px; height: {{ln.w}}px; margin-top: -{{ln.hw}}px; border-radius: 2px; background: {{ln.c}}; opacity: {{ln.o}}; transform-origin: 0 50%; transform: rotate({{ln.ang}}deg); pointer-events: none"></span>
+        </sc-for>
+        <sc-for list="{{gNodes}}" as="n" hint-placeholder-count="10">
+          <button onClick="{{n.tap}}" aria-label="{{n.label}}" style="position: absolute; left: {{n.x}}px; top: {{n.y}}px; width: {{n.d}}px; height: {{n.d}}px; margin: -{{n.h}}px 0 0 -{{n.h}}px; padding: 0; box-sizing: border-box; border-radius: 50%; border: {{n.bw}}px solid {{T.ring}}; z-index: {{n.zi}}; background: {{n.bg}}; opacity: {{n.op}}; box-shadow: {{n.glow}}"></button>
+        </sc-for>
+        <sc-for list="{{gLabels}}" as="l" hint-placeholder-count="3">
+          <span style="position: absolute; left: {{l.x}}px; top: {{l.y}}px; width: 110px; margin-left: -55px; text-align: center; z-index: {{l.zi}}; font-size: 11px; font-weight: 600; color: {{l.c}}; opacity: {{l.op}}; pointer-events: none">{{l.text}}</span>
+        </sc-for>
+        <p style="position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font-size: 11px; color: {{T.faint}}">Drag to spin · tap a part or an action</p>
+      </div>
+
+      <div class="scroll" style="flex: none; padding: 10px 20px 0; display: flex; gap: 8px; overflow-x: auto">
+        <sc-for list="{{partChips}}" as="c" hint-placeholder-count="3">
+          <button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="flex: none; height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid {{c.edge}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: {{c.dot}}"></span>{{c.name}}</button>
+        </sc-for>
+        <button onClick="{{toggleAddPart}}" style="flex: none; height: 38px; padding: 0 14px; border-radius: 19px; border: 1px dashed {{T.dashed}}; background: transparent; color: {{T.accent}}; font-size: 13px; font-weight: 600">+ Part</button>
+      </div>
+
+      <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 20px 0; display: flex; flex-direction: column; gap: 12px">
+        <sc-if value="{{addingPart}}" hint-placeholder-val="{{false}}">
+          <div style="padding: 12px; border-radius: 16px; border: 1px solid {{T.accent}}; background: {{T.surface}}; display: flex; flex-direction: column; gap: 8px">
+            <label for="c-part" style="font-size: 12px; font-weight: 600; color: {{T.muted}}">New part of this problem</label>
+            <div style="display: flex; gap: 8px">
+              <input id="c-part" value="{{draftPart}}" onChange="{{setDraftPart}}" placeholder="e.g. Interviews" style="flex: 1; min-width: 0; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid {{T.border}}; background: {{T.bg}}; color: {{T.text}}; font-size: 14px; outline: none">
+              <button onClick="{{addPart}}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: {{T.accent}}; color: {{T.accentInk}}; font-weight: 700; font-size: 14px">Add</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{hasPart}}" hint-placeholder-val="{{true}}">
+          <div style="padding: 14px; border-radius: 18px; background: {{T.surface}}; border: 1px solid {{T.border}}; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <label for="c-sol" style="font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: {{T.part}}">Solution for {{part.name}}</label>
+              <span style="font-size: 12px; color: {{T.muted}}">{{part.done}}/{{part.total}}</span>
+            </div>
+            <textarea id="c-sol" rows="2" value="{{part.solution}}" onChange="{{setSolution}}" placeholder="How will you solve this part?" style="padding: 10px 12px; border-radius: 12px; border: 1px solid {{T.border}}; background: {{T.bg}}; color: {{T.text}}; font-size: 14px; line-height: 1.4; resize: none; outline: none"></textarea>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{acts}}" as="a" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 4px; border-radius: 14px; background: {{a.rowBg}}">
+                <button onClick="{{a.toggle}}" aria-label="{{a.toggleLabel}}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center">
+                  <span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 8px; border: 2px solid {{a.box}}; background: {{a.fill}}; color: {{T.accentInk}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">{{a.tick}}</span>
+                </button>
+                <button onClick="{{a.open}}" style="flex: 1; min-width: 0; text-align: left; padding: 4px 0; border: 0; background: transparent; color: {{a.ink}}; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 14px; font-weight: 600; text-decoration: {{a.strike}}">{{a.text}}</span>
+                  <span style="font-size: 11px; color: {{a.metaInk}}">{{a.meta}}</span>
+                </button>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{T.faint}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </div>
+            </sc-for>
+            <div style="display: flex; gap: 8px">
+              <label for="c-act" style="position: absolute; left: -9999px">New action</label>
+              <input id="c-act" value="{{draftAction}}" onChange="{{setDraftAction}}" placeholder="Add an action to {{part.name}}…" style="flex: 1; min-width: 0; height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid {{T.border}}; background: {{T.surface}}; color: {{T.text}}; font-size: 14px; outline: none">
+              <button onClick="{{addAction}}" aria-label="Add action" style="width: 46px; height: 46px; border-radius: 14px; border: 0; background: {{T.accent}}; color: {{T.accentInk}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{noParts}}" hint-placeholder-val="{{false}}">
+          <p style="margin: 0; padding: 16px; border-radius: 16px; border: 1px dashed {{T.dashed}}; font-size: 14px; line-height: 1.5; color: {{T.muted}}">Break it down: add the parts of this problem with <strong style="color: {{T.accent}}">+ Part</strong>. Each part gets its own solution and actions.</p>
+        </sc-if>
+        <div style="height: 8px; flex: none"></div>
+      </div>
+
+      <sc-if value="{{canClose}}" hint-placeholder-val="{{false}}">
+        <div style="padding: 12px 20px 30px">
+          <button onClick="{{closeProblem}}" style="width: 100%; height: 56px; border-radius: 18px; border: 0; background: {{T.accent}}; color: {{T.accentInk}}; font-size: 16px; font-weight: 700">Every action is done · Close problem</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{cantClose}}" hint-placeholder-val="{{true}}">
+        <div style="height: 30px; flex: none"></div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ============ ACTION: alerts, comments, closure ============ -->
+  <sc-if value="{{isAction}}" hint-placeholder-val="{{false}}">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <header style="padding: 56px 20px 0; display: flex; align-items: center; gap: 12px">
+        <button onClick="{{goProblem}}" aria-label="Back to the problem" style="width: 44px; height: 44px; flex: none; border-radius: 14px; border: 1px solid {{T.border}}; background: {{T.surface}}; color: {{T.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <p style="margin: 0; flex: 1; min-width: 0; font-size: 12px; color: {{T.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cur.title}} › {{part.name}}</p>
+        <span style="height: 28px; padding: 0 12px; border-radius: 14px; background: {{act.statusBg}}; color: {{act.statusInk}}; font-size: 12px; font-weight: 700; display: flex; align-items: center">{{act.status}}</span>
+      </header>
+
+      <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px">
+        <h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.25">{{act.text}}</h1>
+        <p style="margin: 0; padding: 10px 12px; border-radius: 12px; border-left: 0; background: {{T.partBg}}; color: {{T.partSoft}}; font-size: 13px; line-height: 1.45"><strong style="color: {{T.part}}">Solution · </strong>{{part.solutionShown}}</p>
+        <div>
+          <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: {{T.muted}}">Remind me</p>
+          <div style="display: flex; gap: 6px">
+            <sc-for list="{{alertChips}}" as="c" hint-placeholder-count="4">
+              <button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" style="flex: 1; height: 40px; border-radius: 12px; border: 1px solid {{c.edge}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 12px; font-weight: 600; padding: 0">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-height: 0; margin: 14px 20px 0; padding: 12px; border-radius: 18px; background: {{T.surface}}; border: 1px solid {{T.border}}; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 12px; font-weight: 700; color: {{T.muted}}">Comments · {{act.commentCount}}</p>
+        <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{comments}}" as="m" hint-placeholder-count="2">
+            <div style="padding: 10px 12px; border-radius: 12px; background: {{m.bg}}; border: 1px solid {{m.edge}}">
+              <p style="margin: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; color: {{T.alertSoft}}">{{m.tag}}</p>
+              <p style="margin: 2px 0 0; font-size: 13px; line-height: 1.4">{{m.text}}</p>
+              <p style="margin: 4px 0 0; font-size: 10px; color: {{T.faint}}">{{m.at}}</p>
+            </div>
+          </sc-for>
+          <sc-if value="{{noComments}}" hint-placeholder-val="{{false}}">
+            <p style="margin: 0; font-size: 13px; color: {{T.faint}}">No comments yet. Log progress, a thought or a blocker.</p>
+          </sc-if>
+        </div>
+        <div style="display: flex; gap: 6px">
+          <label for="c-cmt" style="position: absolute; left: -9999px">Add a comment</label>
+          <input id="c-cmt" value="{{draftComment}}" onChange="{{setDraftComment}}" placeholder="Add a comment…" style="flex: 1; min-width: 0; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid {{T.border}}; background: {{T.bg}}; color: {{T.text}}; font-size: 14px; outline: none">
+          <button onClick="{{toggleBlocker}}" aria-pressed="{{blocker}}" style="height: 44px; padding: 0 10px; border-radius: 12px; border: 1px solid {{blockerEdge}}; background: {{blockerBg}}; color: {{blockerInk}}; font-size: 12px; font-weight: 700">Blocker</button>
+          <button onClick="{{addComment}}" aria-label="Post comment" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: {{T.accent}}; color: {{T.accentInk}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div style="padding: 12px 20px 30px; display: flex; flex-direction: column; gap: 8px">
+        <sc-if value="{{actOpen}}" hint-placeholder-val="{{true}}">
+          <label for="c-close" style="position: absolute; left: -9999px">Closing note</label>
+          <input id="c-close" value="{{draftClose}}" onChange="{{setDraftClose}}" placeholder="Closing note (optional): what got it done?" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid {{T.border}}; background: {{T.surface}}; color: {{T.text}}; font-size: 13px; outline: none">
+          <button onClick="{{closeAction}}" style="height: 54px; border-radius: 16px; border: 0; background: {{T.accent}}; color: {{T.accentInk}}; font-size: 16px; font-weight: 700">Close action</button>
+        </sc-if>
+        <sc-if value="{{actDone}}" hint-placeholder-val="{{false}}">
+          <p style="margin: 0; font-size: 13px; color: {{T.accent}}">Closed · {{act.closingShown}}</p>
+          <button onClick="{{reopenAction}}" style="height: 48px; border-radius: 16px; border: 1px solid {{T.border}}; background: transparent; color: {{T.text}}; font-size: 14px; font-weight: 600">Reopen action</button>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ ALERTS ============ -->
+  <sc-if value="{{isAlerts}}" hint-placeholder-val="{{false}}">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <header style="padding: 56px 20px 0; display: flex; align-items: center; gap: 12px">
+        <button onClick="{{goHome}}" aria-label="Back to all problems" style="width: 44px; height: 44px; flex: none; border-radius: 14px; border: 1px solid {{T.border}}; background: {{T.surface}}; color: {{T.text}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div>
+          <h1 style="margin: 0; font-size: 22px; font-weight: 700">Alerts</h1>
+          <p style="margin: 2px 0 0; font-size: 12px; color: {{T.muted}}">{{alertCount}} waiting on you</p>
+        </div>
+      </header>
+      <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 30px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{alerts}}" as="al" hint-placeholder-count="3">
+          <div style="padding: 14px; border-radius: 18px; background: {{T.surface}}; border: 1px solid {{al.edge}}; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; gap: 10px; align-items: flex-start">
+              <span aria-hidden="true" style="width: 10px; height: 10px; margin-top: 5px; flex: none; border-radius: 5px; background: {{al.color}}"></span>
+              <div style="flex: 1; min-width: 0">
+                <p style="margin: 0; font-size: 15px; font-weight: 600">{{al.text}}</p>
+                <p style="margin: 3px 0 0; font-size: 12px; color: {{al.whenInk}}">{{al.when}} · {{al.problem}}</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <button onClick="{{al.done}}" style="flex: 1; height: 44px; border-radius: 12px; border: 0; background: {{T.accent}}; color: {{T.accentInk}}; font-size: 13px; font-weight: 700">Done</button>
+              <button onClick="{{al.snooze}}" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid {{T.border}}; background: transparent; color: {{T.text}}; font-size: 13px; font-weight: 600">Tomorrow</button>
+              <button onClick="{{al.open}}" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid {{T.border}}; background: transparent; color: {{T.text}}; font-size: 13px; font-weight: 600">Open</button>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{noAlerts}}" hint-placeholder-val="{{false}}">
+          <p style="margin: 0; padding: 20px; border-radius: 16px; border: 1px dashed {{T.dashed}}; text-align: center; color: {{T.muted}}; font-size: 14px">All clear. Set reminders from any action.</p>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ SOLVED ============ -->
+  <sc-if value="{{isSolved}}" hint-placeholder-val="{{false}}">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <div onPointerDown="{{dragStart}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerLeave="{{dragEnd}}" style="position: relative; height: 330px; margin-top: 50px; flex: none; touch-action: none">
+        <sc-for list="{{gLines}}" as="ln" hint-placeholder-count="8">
+          <span aria-hidden="true" style="position: absolute; left: {{ln.x1}}px; top: {{ln.y1}}px; width: {{ln.len}}px; height: {{ln.w}}px; margin-top: -{{ln.hw}}px; border-radius: 2px; background: {{T.accent}}; opacity: {{ln.o}}; transform-origin: 0 50%; transform: rotate({{ln.ang}}deg); pointer-events: none"></span>
+        </sc-for>
+        <sc-for list="{{gNodes}}" as="n" hint-placeholder-count="10">
+          <span style="position: absolute; left: {{n.x}}px; top: {{n.y}}px; width: {{n.d}}px; height: {{n.d}}px; margin: -{{n.h}}px 0 0 -{{n.h}}px; border-radius: 50%; z-index: {{n.zi}}; background: {{n.solvedBg}}; opacity: {{n.op}}; box-shadow: 0 0 18px {{T.accentGlow}}"></span>
+        </sc-for>
+      </div>
+      <div style="padding: 0 24px; display: flex; flex-direction: column; gap: 12px; text-align: center">
+        <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: {{T.accent}}">Problem solved</p>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.5px">{{cur.title}}</h1>
+        <p style="margin: 0; font-size: 13px; color: {{T.muted}}">{{cur.partsLabel}} · {{cur.actionsLabel}} · {{cur.commentsLabel}}</p>
+        <label for="c-lesson" style="text-align: left; font-size: 12px; font-weight: 700; color: {{T.muted}}; margin-top: 6px">What finally worked?</label>
+        <textarea id="c-lesson" rows="3" value="{{draftLesson}}" onChange="{{setDraftLesson}}" placeholder="One line for future you" style="padding: 12px; border-radius: 14px; border: 1px solid {{T.accent}}; background: {{T.surface}}; color: {{T.text}}; font-size: 14px; line-height: 1.4; resize: none; outline: none; text-align: left"></textarea>
+      </div>
+      <div style="margin-top: auto; padding: 12px 20px 30px; display: flex; gap: 8px">
+        <button onClick="{{reopenProblem}}" style="height: 54px; padding: 0 18px; border-radius: 16px; border: 1px solid {{T.border}}; background: transparent; color: {{T.text}}; font-size: 14px; font-weight: 600">Reopen</button>
+        <button onClick="{{saveLesson}}" style="flex: 1; height: 54px; border-radius: 16px; border: 0; background: {{T.accent}}; color: {{T.accentInk}}; font-size: 15px; font-weight: 700">Save &amp; back to problems</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</template>
+<div id="dc-root"></div>
+<script>
+(function () {
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(u, cb) {
+      const v = typeof u === 'function' ? u(this.state, this.props) : u;
+      this.state = Object.assign({}, this.state, v);
+      schedule(); if (cb) cb();
+    }
+    forceUpdate() { schedule(); }
+  }
+  window.DCLogic = DCLogic;
+  let inst, tpl, root, queued = false;
+  function schedule() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
+  const HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g, WHOLE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  function look(scope, path) {
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    const parts = path.split('.');
+    let v; for (let i = scope.length - 1; i >= 0; i--) { if (parts[0] in scope[i]) { v = scope[i][parts[0]]; break; } }
+    for (let i = 1; i < parts.length && v != null; i++) v = v[parts[i]];
+    return v;
+  }
+  function interp(str, scope) { return str.replace(HOLE, (_, p) => { const v = look(scope, p); return v == null ? '' : String(v); }); }
+  function attrVal(str, scope) { const m = str.match(WHOLE); return m ? look(scope, m[1]) : interp(str, scope); }
+  // template node -> list of vnodes
+  function build(node, scope, svg) {
+    if (node.nodeType === 3) return [{ text: interp(node.nodeValue, scope) }];
+    if (node.nodeType !== 1) return [];
+    const tag = node.localName;
+    if (tag === 'sc-if') return attrVal(node.getAttribute('value'), scope) ? kids(node, scope, svg) : [];
+    if (tag === 'sc-for') {
+      const list = attrVal(node.getAttribute('list'), scope) || [], as = node.getAttribute('as');
+      const outv = []; list.forEach((it, i) => { const sc = scope.concat([{ [as]: it, $index: i }]); outv.push(...kids(node, sc, svg)); });
+      return outv;
+    }
+    const isSvg = svg || tag === 'svg';
+    const v = { tag, svg: isSvg, attrs: {}, events: {}, props: {}, children: [] };
+    for (const a of node.attributes) {
+      const n = a.name; if (n.startsWith('hint-')) continue;
+      const val = attrVal(a.value, scope);
+      if (n.startsWith('on') && n.length > 2) {
+        let ev = n.slice(2).toLowerCase(); if (ev === 'change' && (tag === 'input' || tag === 'textarea')) ev = 'input';
+        v.events[ev] = val;
+      } else if ((n === 'value') && (tag === 'input' || tag === 'textarea')) v.props.value = val == null ? '' : String(val);
+      else if (n === 'checked') v.props.checked = val !== false && val !== 'false';
+      else v.attrs[n] = val == null ? '' : String(val);
+    }
+    v.children = kids(node, scope, isSvg && tag !== 'foreignobject');
+    return [v];
+  }
+  function kids(node, scope, svg) { const o = []; for (const c of node.childNodes) o.push(...build(c, scope, svg)); return o; }
+  function create(v) {
+    if ('text' in v) return document.createTextNode(v.text);
+    const el = v.svg ? document.createElementNS('http://www.w3.org/2000/svg', v.tag) : document.createElement(v.tag);
+    el.__ev = {}; patch(el, v); return el;
+  }
+  function patch(el, v) {
+    const old = el.__attrs || {};
+    for (const k in old) if (!(k in v.attrs)) el.removeAttribute(k);
+    for (const k in v.attrs) if (old[k] !== v.attrs[k]) el.setAttribute(k, v.attrs[k]);
+    el.__attrs = v.attrs;
+    for (const k in v.props) { if (k === 'value') { if (document.activeElement !== el && el.value !== v.props.value) el.value = v.props.value; } else el[k] = v.props[k]; }
+    el.__ev = el.__ev || {};
+    for (const ev in el.__ev) if (!(ev in v.events)) { el.removeEventListener(ev, el.__ev[ev].h); delete el.__ev[ev]; }
+    for (const ev in v.events) {
+      if (!el.__ev[ev]) { const rec = { fn: v.events[ev] }; rec.h = (e) => { if (typeof rec.fn === 'function') rec.fn(e); }; el.addEventListener(ev, rec.h); el.__ev[ev] = rec; }
+      else el.__ev[ev].fn = v.events[ev];
+    }
+    morph(el, v.children);
+  }
+  function morph(parent, vs) {
+    for (let i = 0; i < vs.length; i++) {
+      const v = vs[i], cur = parent.childNodes[i];
+      if (!cur) { parent.appendChild(create(v)); continue; }
+      if ('text' in v) { if (cur.nodeType === 3) { if (cur.nodeValue !== v.text) cur.nodeValue = v.text; } else parent.replaceChild(create(v), cur); continue; }
+      if (cur.nodeType === 1 && cur.localName === v.tag) patch(cur, v); else parent.replaceChild(create(v), cur);
+    }
+    while (parent.childNodes.length > vs.length) parent.removeChild(parent.lastChild);
+  }
+  function render() { morph(root, kids(tpl.content, [inst.renderVals() || {}], false)); }
+  window.__dcMount = function (Component, props) {
+    tpl = document.getElementById('dc-template'); root = document.getElementById('dc-root');
+    inst = new Component(props); render();
+    if (inst.componentDidMount) inst.componentDidMount();
+  };
+})();
+</script>
+<script>
+
+class Component extends DCLogic {
+  static THEMES = {"lime": {"bg": "#0F1012", "surface": "#1A1C21", "border": "#2A2D34", "text": "#F2F3F5", "muted": "#A3A8B3", "faint": "#7E8490", "accent": "#C6F432", "accentInk": "#1A2300", "accentHover": "#E3FF8A", "alert": "#FF7A59", "alertInk": "#1F0A04", "alertSoft": "#FF9C82", "part": "#B9A7FF", "partSoft": "#CFC6FF", "partBg": "#17151F", "partOrb": "#8B78F0", "partLight": "#F3F0FF", "chipInk": "#D9DCE2", "label": "#C9CDD5", "dashed": "#4A4F59", "divider": "#1F2126", "blockBg": "#2A1712", "blockEdge": "#5C2B1E", "nodeOpen": "#5A5F6B", "lineOpen": "#6B7080", "orbDark": "#0B0C0E", "accentGlow": "rgba(198,244,50,0.45)", "ring": "#FFFFFF", "probs": ["#B9A7FF", "#FF7A59", "#5ED6C3", "#7DB8FF", "#FFC857"]}, "aqua": {"bg": "#0A1020", "surface": "#121A2E", "border": "#24324F", "text": "#EEF3FF", "muted": "#A6B3CE", "faint": "#7D8BA8", "accent": "#4FE3D0", "accentInk": "#032A26", "accentHover": "#9AF3E8", "alert": "#FFB547", "alertInk": "#2A1A00", "alertSoft": "#FFD08A", "part": "#8FB4FF", "partSoft": "#C9DAFF", "partBg": "#121F3A", "partOrb": "#5E8DF0", "partLight": "#EAF1FF", "chipInk": "#D6DEEE", "label": "#C3CDE0", "dashed": "#3D4C6B", "divider": "#17213A", "blockBg": "#2A2010", "blockEdge": "#5C4415", "nodeOpen": "#56627C", "lineOpen": "#64718D", "orbDark": "#050810", "accentGlow": "rgba(79,227,208,0.45)", "ring": "#FFFFFF", "probs": ["#8FB4FF", "#FFB547", "#4FE3D0", "#C9A2FF", "#FF8FA3"]}, "paper": {"bg": "#F4F1EA", "surface": "#FFFFFF", "border": "#E0DBD0", "text": "#1C1B18", "muted": "#5C574E", "faint": "#8A8478", "accent": "#1F8A5B", "accentInk": "#FFFFFF", "accentHover": "#166B46", "alert": "#D9480F", "alertInk": "#FFFFFF", "alertSoft": "#B23A0A", "part": "#6A4FE0", "partSoft": "#3E2A9E", "partBg": "#EEEAFE", "partOrb": "#7C63F0", "partLight": "#EFEAFF", "chipInk": "#3A372F", "label": "#3A372F", "dashed": "#BDB6A6", "divider": "#E6E1D6", "blockBg": "#FDECE4", "blockEdge": "#F2B9A1", "nodeOpen": "#B5AFA2", "lineOpen": "#A39C8E", "orbDark": "#2A2620", "accentGlow": "rgba(31,138,91,0.35)", "ring": "#1C1B18", "probs": ["#6A4FE0", "#C2410C", "#0E7C70", "#2F6FDB", "#9A6312"]}};
+  constructor(props) {
+    super(props);
+    let n = 0;
+    const id = () => 'i' + (++n);
+    this.newId = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const A = (text, done, alert, comments) => ({ id: id(), text, done: !!done, alert: alert || '', comments: comments || [], closing: '' });
+    const C = (text, at, blocker) => ({ id: id(), text, at, blocker: !!blocker });
+    this.state = {
+      screen: 'home', pid: null, partId: null, aid: null, rot: 0.4,
+      draftProblem: '', draftPart: '', draftAction: '', draftComment: '', draftClose: '', draftLesson: '',
+      blocker: false, addingPart: false,
+      problems: [
+        { id: id(), title: 'Prepare for a job switch', color: '#B9A7FF', closed: false, lesson: '', parts: [
+          { id: id(), name: 'Resume', solution: 'Lead with shipped 0→1 work, then get one outside review before sending.', actions: [
+            A('List 5 wins from this year', true),
+            A('Draft resume summary', false, 'Today 6 PM', [C('Tried 3 versions. "Ships 0→1 products" reads strongest.', 'Yesterday 9:14 PM'), C('Need numbers for the onboarding project.', 'Today 11:02 AM', true)]),
+            A('Ask Sam for feedback', false, 'Mon 10 AM'),
+            A('Update LinkedIn headline')] },
+          { id: id(), name: 'Network', solution: 'Warm intros beat cold applications: two coffees a week.', actions: [
+            A('Message 5 ex-colleagues', true), A('Book 2 coffees', true)] },
+          { id: id(), name: 'Interviews', solution: 'Practise out loud every week with a friend.', actions: [
+            A('Write 6 STAR stories'), A('Book a mock interview', false, 'Fri 7 PM')] }
+        ] },
+        { id: id(), title: 'Pay off credit card debt', color: '#FF7A59', closed: false, lesson: '', parts: [
+          { id: id(), name: 'Lower the rate', solution: 'Call and ask for a lower rate; mention a balance transfer offer.', actions: [
+            A('Call bank about a lower rate', false, 'Overdue')] },
+          { id: id(), name: 'Budget', solution: 'Auto-transfer a fixed amount on payday.', actions: [
+            A('Set up payday auto-transfer', true), A('Cancel 2 unused subscriptions')] }
+        ] },
+        { id: id(), title: 'Fix my sleep schedule', color: '#5ED6C3', closed: false, lesson: '', parts: [
+          { id: id(), name: 'Evenings', solution: 'Screens off at 10:30, phone charges outside the bedroom.', actions: [
+            A('Phone out of bedroom', false, 'Tonight 10:30 PM'), A('Buy an alarm clock', true)] },
+          { id: id(), name: 'Mornings', solution: 'Same wake time every day, light within 10 minutes.', actions: [
+            A('Set 7 AM alarm for all days', true)] }
+        ] }
+      ]
+    };
+    this.dragX = null;
+    this.dragging = false;
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.dragging || this.state.screen === 'action' || this.state.screen === 'alerts') return;
+      const speed = this.state.screen === 'solved' ? 0.03 : 0.008;
+      this.setState((s) => ({ rot: (s.rot + speed) % (Math.PI * 2) }));
+    }, 50);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+
+  // ---------- state helpers ----------
+  upd(fn) { this.setState((s) => ({ problems: s.problems.map((p) => (p.id === s.pid ? fn(p, s) : p)) })); }
+  updPart(fn) { this.upd((p, s) => ({ ...p, parts: p.parts.map((pt) => (pt.id === s.partId ? fn(pt, s) : pt)) })); }
+  updAct(aid, fn) {
+    this.setState((s) => ({ problems: s.problems.map((p) => ({ ...p, parts: p.parts.map((pt) => ({ ...pt, actions: pt.actions.map((a) => (a.id === aid ? fn(a) : a)) })) })) }));
+  }
+  stats(p) {
+    let total = 0, done = 0, comments = 0, next = '';
+    p.parts.forEach((pt) => pt.actions.forEach((a) => { total++; comments += a.comments.length; if (a.done) done++; else if (!next) next = a.text; }));
+    return { total, done, comments, next };
+  }
+  project(x, y, z, cx, cy) {
+    const r = this.state.rot, tilt = 0.32, f = 420;
+    const x1 = x * Math.cos(r) + z * Math.sin(r);
+    const z1 = -x * Math.sin(r) + z * Math.cos(r);
+    const y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt);
+    const z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt);
+    const s = f / (f - z2);
+    return { x: Math.round(cx + x1 * s), y: Math.round(cy + y2 * s), s, z: z2 };
+  }
+  orb(hex, light) {
+    return 'radial-gradient(circle at 34% 30%, ' + light + ' 0%, ' + hex + ' 42%, ' + this.T.orbDark + ' 120%)';
+  }
+
+  renderVals() {
+    const T = this.T = Component.THEMES[this.props.theme ?? 'lime'] || Component.THEMES.lime;
+    const s = this.state;
+    const go = (screen, extra) => () => this.setState({ screen, ...(extra || {}) });
+    const problems = s.problems;
+    const colorOf = (p) => T.probs[problems.indexOf(p) % T.probs.length];
+    const cur = problems.find((p) => p.id === s.pid);
+    const part = cur ? cur.parts.find((pt) => pt.id === s.partId) : null;
+    let act = null;
+    if (cur) cur.parts.forEach((pt) => pt.actions.forEach((a) => { if (a.id === s.aid) act = a; }));
+
+    const openProblem = (p) => () => this.setState({ pid: p.id, partId: p.parts[0] ? p.parts[0].id : null, screen: p.closed ? 'solved' : 'problem', addingPart: false, draftLesson: p.lesson });
+
+    // ---------- home: problem orbs on a ring ----------
+    const openList = problems.filter((p) => !p.closed);
+    const homeNodes = openList.map((p, i) => {
+      const a = (i / Math.max(openList.length, 1)) * Math.PI * 2;
+      const st = this.stats(p);
+      const pr = this.project(Math.cos(a) * 140, 0, Math.sin(a) * 140, 195, 110);
+      const d = Math.round((34 + (st.total - st.done) * 6) * pr.s);
+      return { x: pr.x, y: pr.y, d, h: Math.round(d / 2), ly: pr.y + Math.round(d / 2) + 4, zi: Math.round(pr.z + 500), op: (0.55 + 0.45 * (pr.z + 140) / 280).toFixed(2), bg: this.orb(colorOf(p), '#FFFFFF'), glow: '0 12px 30px ' + colorOf(p) + '55', label: p.title.length > 18 ? p.title.slice(0, 17) + '…' : p.title, tap: openProblem(p) };
+    });
+    const openProblems = openList.map((p) => {
+      const st = this.stats(p);
+      return { title: p.title, color: colorOf(p), done: st.done, total: st.total, pct: st.total ? Math.round((st.done / st.total) * 100) : 0, next: st.total === 0 ? 'No actions yet · break it down' : (st.next ? 'Next: ' + st.next : 'All actions done · ready to close'), open: openProblem(p) };
+    });
+    const solvedProblems = problems.filter((p) => p.closed).map((p) => ({ title: p.title, open: openProblem(p) }));
+
+    // ---------- 3D solution graph for the current problem ----------
+    let gNodes = [], gLines = [], gLabels = [];
+    if (cur) {
+      const big = s.screen === 'solved';
+      const cx = 195, cy = big ? 165 : 110, R = big ? 92 : 92;
+      const c0 = this.project(0, 0, 0, cx, cy);
+      gNodes.push({ x: c0.x, y: c0.y, d: Math.round(40 * c0.s), h: Math.round(20 * c0.s), zi: Math.round(c0.z + 500), bg: this.orb(colorOf(cur), '#FFFFFF'), solvedBg: this.orb(T.accent, '#FFFFFF'), bw: 0, op: 1, glow: '0 0 30px ' + colorOf(cur) + '88', label: cur.title, tap: () => {} });
+      const n = cur.parts.length;
+      cur.parts.forEach((pt, i) => {
+        const a = (i / Math.max(n, 1)) * Math.PI * 2;
+        const px = Math.cos(a) * R, pz = Math.sin(a) * R;
+        const pp = this.project(px, 0, pz, cx, cy);
+        const all = pt.actions.length > 0 && pt.actions.every((x) => x.done);
+        const sel = pt.id === s.partId;
+        const depth = (0.45 + 0.55 * (pp.z + R) / (2 * R)).toFixed(2);
+        gLines.push({ x1: c0.x, y1: c0.y, x2: pp.x, y2: pp.y, c: all ? T.accent : T.part, w: sel ? 2.5 : 1.5, o: depth });
+        gNodes.push({ x: pp.x, y: pp.y, d: Math.round(28 * pp.s), h: Math.round(14 * pp.s), zi: Math.round(pp.z + 500), bg: this.orb(all ? T.accent : T.partOrb, T.partLight), solvedBg: this.orb(T.accent, '#FFFFFF'), bw: sel ? 2 : 0, op: depth, glow: sel ? '0 0 0 6px rgba(255,255,255,0.12)' : 'none', label: 'Part: ' + pt.name, tap: () => this.setState({ partId: pt.id, addingPart: false }) });
+        gLabels.push({ x: pp.x, y: pp.y + Math.round(16 * pp.s) + 2, zi: Math.round(pp.z + 500), op: depth, c: sel ? T.text : T.label, text: pt.name });
+        const m = pt.actions.length;
+        pt.actions.forEach((ac, j) => {
+          const off = (j - (m - 1) / 2) * 18 - 6;
+          const ap = this.project(px * 1.55, off, pz * 1.55, cx, cy);
+          gLines.push({ x1: pp.x, y1: pp.y, x2: ap.x, y2: ap.y, c: ac.done ? T.accent : T.lineOpen, w: 1, o: depth });
+          const col = ac.done ? T.accent : (ac.alert ? T.alert : T.nodeOpen);
+          gNodes.push({ x: ap.x, y: ap.y, d: Math.round(14 * ap.s), h: Math.round(7 * ap.s), zi: Math.round(ap.z + 500), bg: this.orb(col, '#FFFFFF'), solvedBg: this.orb(T.accent, '#FFFFFF'), bw: 0, op: depth, glow: 'none', label: 'Action: ' + ac.text, tap: () => this.setState({ partId: pt.id, aid: ac.id, screen: 'action', draftClose: '', draftComment: '', blocker: false }) });
+        });
+      });
+      gNodes.sort((a, b) => a.zi - b.zi);
+      gLines = gLines.map((l) => ({ ...l, len: Math.round(Math.hypot(l.x2 - l.x1, l.y2 - l.y1)), ang: (Math.atan2(l.y2 - l.y1, l.x2 - l.x1) * 180 / Math.PI).toFixed(1), hw: (l.w / 2).toFixed(1) }));
+    }
+
+    // ---------- part chips + actions ----------
+    const partChips = cur ? cur.parts.map((pt) => {
+      const sel = pt.id === s.partId;
+      const all = pt.actions.length > 0 && pt.actions.every((x) => x.done);
+      return { name: pt.name, sel: sel ? 'true' : 'false', bg: sel ? T.text : T.surface, ink: sel ? T.bg : T.chipInk, edge: sel ? T.text : T.border, dot: all ? T.accent : T.part, pick: () => this.setState({ partId: pt.id, addingPart: false }) };
+    }) : [];
+    const acts = part ? part.actions.map((a) => ({
+      text: a.text, ink: a.done ? T.faint : T.text, strike: a.done ? 'line-through' : 'none',
+      meta: [a.done ? 'Closed' : (a.alert ? 'Alert · ' + a.alert : 'No alert'), a.comments.length ? a.comments.length + ' comment' + (a.comments.length > 1 ? 's' : '') : ''].filter(Boolean).join(' · '),
+      metaInk: !a.done && a.alert === 'Overdue' ? T.alertSoft : T.muted,
+      rowBg: a.id === s.aid ? T.surface : 'transparent',
+      box: a.done ? T.accent : T.dashed, fill: a.done ? T.accent : 'transparent', tick: a.done ? '✓' : '',
+      toggleLabel: a.done ? 'Reopen ' + a.text : 'Mark ' + a.text + ' done',
+      toggle: () => this.updAct(a.id, (x) => ({ ...x, done: !x.done })),
+      open: () => this.setState({ aid: a.id, screen: 'action', draftClose: '', draftComment: '', blocker: false })
+    })) : [];
+    const cs = cur ? this.stats(cur) : { total: 0, done: 0, comments: 0 };
+
+    // ---------- action detail ----------
+    const alertOpts = ['In 1 hour', 'Tonight 9 PM', 'Tomorrow 9 AM', 'Off'];
+    const alertChips = act ? alertOpts.map((label) => {
+      const sel = label === 'Off' ? !act.alert : act.alert === label;
+      return { label: label === 'Tomorrow 9 AM' ? 'Tmrw 9 AM' : label, sel: sel ? 'true' : 'false', bg: sel ? T.alert : T.surface, ink: sel ? T.alertInk : T.chipInk, edge: sel ? T.alert : T.border, pick: () => this.updAct(act.id, (x) => ({ ...x, alert: label === 'Off' ? '' : label })) };
+    }) : [];
+    const comments = act ? act.comments.map((m) => ({ text: m.text, at: m.at, tag: m.blocker ? 'BLOCKER' : '', bg: m.blocker ? T.blockBg : T.bg, edge: m.blocker ? T.blockEdge : T.border })) : [];
+
+    // ---------- alerts across all problems ----------
+    const alerts = [];
+    problems.forEach((p) => p.parts.forEach((pt) => pt.actions.forEach((a) => {
+      if (a.alert && !a.done && !p.closed) {
+        alerts.push({ text: a.text, when: a.alert, problem: p.title, color: colorOf(p), edge: a.alert === 'Overdue' ? T.blockEdge : T.border, whenInk: a.alert === 'Overdue' ? T.alertSoft : T.muted,
+          done: () => this.updAct(a.id, (x) => ({ ...x, done: true })),
+          snooze: () => this.updAct(a.id, (x) => ({ ...x, alert: 'Tomorrow 9 AM' })),
+          open: () => this.setState({ pid: p.id, partId: pt.id, aid: a.id, screen: 'action', draftClose: '', draftComment: '', blocker: false }) });
+      }
+    })));
+    alerts.sort((a, b) => (a.when === 'Overdue' ? -1 : 0) - (b.when === 'Overdue' ? -1 : 0));
+
+    const drag = {
+      dragStart: (e) => { this.dragging = true; this.dragX = e.clientX; },
+      dragMove: (e) => {
+        if (!this.dragging || this.dragX === null) return;
+        const dx = e.clientX - this.dragX; this.dragX = e.clientX;
+        this.setState((st) => ({ rot: st.rot + dx * 0.012 }));
+      },
+      dragEnd: () => { this.dragging = false; this.dragX = null; }
+    };
+
+    const now = () => 'Just now';
+    const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    return {
+      T,
+      ...drag,
+      isHome: s.screen === 'home', isProblem: s.screen === 'problem', isAction: s.screen === 'action', isAlerts: s.screen === 'alerts', isSolved: s.screen === 'solved',
+      openCount: openList.length, doneCount: problems.length - openList.length, alertCount: alerts.length,
+      homeNodes, openProblems, solvedProblems, hasSolved: solvedProblems.length > 0,
+      draftProblem: s.draftProblem,
+      setDraftProblem: (e) => this.setState({ draftProblem: e.target.value }),
+      addProblem: () => {
+        const t = s.draftProblem.trim(); if (!t) return;
+        const palette = [T.part, T.alert, '#5ED6C3', '#7DB8FF', '#FFC857'];
+        const p = { id: this.newId(), title: t, color: palette[problems.length % palette.length], closed: false, lesson: '', parts: [] };
+        this.setState({ problems: [...problems, p], draftProblem: '', pid: p.id, partId: null, screen: 'problem', addingPart: true });
+      },
+      goHome: go('home'), goAlerts: go('alerts'), goProblem: go('problem'),
+      cur: cur ? { title: cur.title, parts: cur.parts.length, total: cs.total, done: cs.done, comments: cs.comments, partsLabel: plural(cur.parts.length, 'part'), actionsLabel: plural(cs.total, 'action'), commentsLabel: plural(cs.comments, 'comment') } : { title: '', parts: 0, total: 0, done: 0, comments: 0, partsLabel: '', actionsLabel: '', commentsLabel: '' },
+      gNodes, gLines, gLabels, partChips, acts,
+      hasPart: !!part, noParts: !!cur && cur.parts.length === 0 && !s.addingPart,
+      part: part ? { name: part.name, solution: part.solution, solutionShown: part.solution || 'No solution written yet. Add one on the part.', total: part.actions.length, done: part.actions.filter((a) => a.done).length } : { name: '', solution: '', solutionShown: '', total: 0, done: 0 },
+      addingPart: s.addingPart, toggleAddPart: () => this.setState({ addingPart: !s.addingPart }),
+      draftPart: s.draftPart, setDraftPart: (e) => this.setState({ draftPart: e.target.value }),
+      addPart: () => {
+        const t = s.draftPart.trim(); if (!t) return;
+        const pt = { id: this.newId(), name: t, solution: '', actions: [] };
+        this.upd((p) => ({ ...p, parts: [...p.parts, pt] }));
+        this.setState({ draftPart: '', partId: pt.id, addingPart: false });
+      },
+      setSolution: (e) => { const v = e.target.value; this.updPart((pt) => ({ ...pt, solution: v })); },
+      draftAction: s.draftAction, setDraftAction: (e) => this.setState({ draftAction: e.target.value }),
+      addAction: () => {
+        const t = s.draftAction.trim(); if (!t) return;
+        this.updPart((pt) => ({ ...pt, actions: [...pt.actions, { id: this.newId(), text: t, done: false, alert: '', comments: [], closing: '' }] }));
+        this.setState({ draftAction: '' });
+      },
+      canClose: !!cur && cs.total > 0 && cs.done === cs.total, cantClose: !(cur && cs.total > 0 && cs.done === cs.total),
+      closeProblem: () => { this.upd((p) => ({ ...p, closed: true })); this.setState({ screen: 'solved', draftLesson: '' }); },
+      act: act ? { text: act.text, status: act.done ? 'Closed' : (act.alert === 'Overdue' ? 'Overdue' : 'Open'), statusBg: act.done ? T.accent : (act.alert === 'Overdue' ? T.alert : T.border), statusInk: act.done ? T.accentInk : (act.alert === 'Overdue' ? T.alertInk : T.text), commentCount: act.comments.length, closingShown: act.closing || 'no closing note' } : { text: '', status: '', statusBg: '', statusInk: '', commentCount: 0, closingShown: '' },
+      actOpen: !!act && !act.done, actDone: !!act && act.done,
+      alertChips, comments, noComments: comments.length === 0,
+      draftComment: s.draftComment, setDraftComment: (e) => this.setState({ draftComment: e.target.value }),
+      blocker: s.blocker ? 'true' : 'false', blockerBg: s.blocker ? T.alert : 'transparent', blockerInk: s.blocker ? T.alertInk : T.chipInk, blockerEdge: s.blocker ? T.alert : T.border,
+      toggleBlocker: () => this.setState({ blocker: !s.blocker }),
+      addComment: () => {
+        const t = s.draftComment.trim(); if (!t || !act) return;
+        this.updAct(act.id, (x) => ({ ...x, comments: [...x.comments, { id: this.newId(), text: t, at: now(), blocker: s.blocker }] }));
+        this.setState({ draftComment: '', blocker: false });
+      },
+      draftClose: s.draftClose, setDraftClose: (e) => this.setState({ draftClose: e.target.value }),
+      closeAction: () => { if (!act) return; const note = s.draftClose.trim(); this.updAct(act.id, (x) => ({ ...x, done: true, closing: note })); this.setState({ draftClose: '', screen: 'problem' }); },
+      reopenAction: () => { if (act) this.updAct(act.id, (x) => ({ ...x, done: false })); },
+      alerts, noAlerts: alerts.length === 0,
+      draftLesson: s.draftLesson, setDraftLesson: (e) => this.setState({ draftLesson: e.target.value }),
+      saveLesson: () => { const v = s.draftLesson; this.upd((p) => ({ ...p, lesson: v })); this.setState({ screen: 'home' }); },
+      reopenProblem: () => { this.upd((p) => ({ ...p, closed: false })); this.setState({ screen: 'problem' }); }
+    };
+  }
+}
+
+window.__dcMount(Component, {"theme":"lime"});
+</script>
+</body>
+</html>
