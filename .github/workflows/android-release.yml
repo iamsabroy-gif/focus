@@ -27,7 +27,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
+          # No gradle cache here: android/ only exists after expo prebuild below.
 
       - uses: actions/setup-node@v4
         with:
