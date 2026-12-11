@@ -1,0 +1,93 @@
+name: Android release
+
+# Builds an APK and publishes it as a GitHub Release.
+# Runs on every push to main, or manually from the Actions tab (any branch).
+# Same signing secrets as the pantry app: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_ALIAS and optionally ANDROID_KEY_PASSWORD. Without them the APK is signed with
+# the debug key so you still get something to install.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Read version
+        id: version
+        run: |
+          echo "name=$(jq -r .expo.version app.json)" >> "$GITHUB_OUTPUT"
+          echo "commit=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Generate Android project
+        run: |
+          # versionCode = run number, so each build installs over the last one
+          jq '.expo.android.versionCode = ${{ github.run_number }}' app.json > app.tmp.json && mv app.tmp.json app.json
+          npx expo prebuild --platform android --no-install
+
+      - name: Signing
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+            echo "::warning::Signing secrets not set, so the APK is signed with the debug key. Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS (and optionally ANDROID_KEY_PASSWORD) in Settings > Secrets and variables > Actions. Switching keys later means uninstalling the debug-signed app once."
+            echo "args=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          {
+            printf 'args=-Pandroid.injected.signing.store.file=%s' "$RUNNER_TEMP/release.jks"
+            printf ' -Pandroid.injected.signing.store.password=%s' "$KEYSTORE_PASSWORD"
+            printf ' -Pandroid.injected.signing.key.alias=%s' "$KEY_ALIAS"
+            printf ' -Pandroid.injected.signing.key.password=%s\n' "${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          # arm64 + 32-bit arm in one APK; x86 (emulators only) left out to keep it small.
+          ./gradlew assembleRelease --no-daemon \
+            -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
+            ${{ steps.signing.outputs.args }}
+          cp app/build/outputs/apk/release/app-release.apk ../focus.apk
+          ls -l ../focus.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Focus v${{ steps.version.outputs.name }} (build ${{ github.run_number }}, ${{ github.ref_name }})
+          target_commitish: ${{ github.sha }}
+          body: |
+            Version **${{ steps.version.outputs.name }} (build ${{ github.run_number }})**, commit ${{ steps.version.outputs.commit }} on `${{ github.ref_name }}`.
+            Install on Android: download `focus.apk` below and open it.
+          files: focus.apk
+          make_latest: ${{ github.ref_name == 'main' }}
