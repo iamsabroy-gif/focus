@@ -1,6 +1,6 @@
 // Small shared building blocks for every screen, styled from theme.ts tokens.
 import React from 'react';
-import { KeyboardAvoidingView, Pressable, StyleProp, Text, TextInput, TextInputProps, TextProps, TextStyle, View, ViewStyle } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Pressable, StyleProp, Text, TextInput, TextInputProps, TextProps, TextStyle, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { T, type as ty, radius, size, space } from '../theme';
@@ -41,6 +41,8 @@ const paths = {
   up: 'M12 19V5M6 11l6-6 6 6',
   check: 'M5 12.5l4.5 4.5L19 7',
   bell: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0',
+  pencil: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
 };
 export function Icon({ name, color = T.text, s = 20 }: { name: keyof typeof paths; color?: string; s?: number }) {
   return (
@@ -66,6 +68,22 @@ export function Header({ onBack, title, sub, right, titleV = 'problemTitle', tit
   );
 }
 
+/** Square header-style button holding one icon. */
+export function IconButton({ icon, onPress, a11y, color = T.text }: { icon: keyof typeof paths; onPress: () => void; a11y: string; color?: string }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y}
+      style={{ width: size.touch, height: size.touch, borderRadius: 14, backgroundColor: T.surface, borderWidth: 1, borderColor: T.border, alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={icon} color={color} s={18} />
+    </Pressable>
+  );
+}
+
+/** Asks before something destructive; runs onYes only if confirmed. */
+export function confirmDelete(title: string, message: string, onYes: () => void) {
+  if (Platform.OS === 'web') { if (globalThis.confirm?.(`${title}\n\n${message}`)) onYes(); return; }
+  Alert.alert(title, message, [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: onYes }]);
+}
+
 export function Card({ children, style, dashed }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; dashed?: boolean }) {
   return (
     <View style={[{ backgroundColor: dashed ? 'transparent' : T.surface, borderRadius: radius.card, borderWidth: 1, borderColor: dashed ? T.dashed : T.border, borderStyle: dashed ? 'dashed' : 'solid', padding: 15 }, style]}>
@@ -75,9 +93,9 @@ export function Card({ children, style, dashed }: { children: React.ReactNode; s
 }
 
 type BtnKind = 'accent' | 'outline' | 'alert';
-export function Button({ label, onPress, kind = 'accent', h = size.button, style, icon, a11y }: { label?: string; onPress: () => void; kind?: BtnKind; h?: number; style?: StyleProp<ViewStyle>; icon?: keyof typeof paths; a11y?: string }) {
+export function Button({ label, onPress, kind = 'accent', h = size.button, style, icon, a11y, ink: inkOverride }: { label?: string; onPress: () => void; kind?: BtnKind; h?: number; style?: StyleProp<ViewStyle>; icon?: keyof typeof paths; a11y?: string; ink?: string }) {
   const bg = kind === 'accent' ? T.accent : kind === 'alert' ? T.alert : 'transparent';
-  const ink = kind === 'accent' ? T.accentInk : kind === 'alert' ? T.alertInk : T.text;
+  const ink = inkOverride ?? (kind === 'accent' ? T.accentInk : kind === 'alert' ? T.alertInk : T.text);
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y ?? label}
       style={({ pressed }) => [{ height: h, minWidth: h, borderRadius: radius.button, backgroundColor: pressed && kind === 'accent' ? T.accentHover : bg, borderWidth: kind === 'outline' ? 1 : 0, borderColor: T.border, alignItems: 'center', justifyContent: 'center', paddingHorizontal: label ? space.lg : 0 }, style]}>

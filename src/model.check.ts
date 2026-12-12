@@ -46,6 +46,20 @@ assert.equal(ps[0].closed, true);
 ps = M.reopenProblem(ps, pid);
 assert.equal(ps[0].closed, false); assert.equal(ps[0].closedAt, undefined);
 
+// rename / delete
+ps = M.renameProblem(ps, pid, '  Learn Catalan ');
+assert.equal(ps[0].title, 'Learn Catalan');
+assert.equal(M.renameProblem(ps, pid, '   ')[0].title, 'Learn Catalan');
+ps = M.renamePart(ps, pid, partId, 'Words');
+assert.equal(ps[0].parts[0].name, 'Words');
+assert.equal(M.renamePart(ps, pid, partId, '')[0].parts[0].name, 'Words');
+ps = M.addPart(ps, pid, 'Grammar');
+ps = M.deletePart(ps, pid, partId);
+assert.deepEqual(ps[0].parts.map((pt) => pt.name), ['Grammar']);
+assert.equal(M.alerts(ps, now).length, 0); // its actions and reminders went with it
+ps = M.addProblem(ps, 'Other');
+assert.deepEqual(M.deleteProblem(ps, pid).map((p) => p.title), ['Other']);
+
 // time labels
 const base = new Date(2026, 11, 12, 10, 0);
 assert.equal(when(new Date(2026, 11, 12, 18, 0).toISOString(), base), 'Today 6 PM');

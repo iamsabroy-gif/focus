@@ -86,6 +86,15 @@ export const addComment = (ps: Problem[], aid: Id, text: string, blocker: boolea
   mapAction(ps, aid, (a) => ({ ...a, comments: [...a.comments, { id: newId(), text, at: new Date().toISOString(), blocker }] }));
 export const closeProblem = (ps: Problem[], pid: Id) => mapProblem(ps, pid, (p) => ({ ...p, closed: true, closedAt: new Date().toISOString() }));
 export const reopenProblem = (ps: Problem[], pid: Id) => mapProblem(ps, pid, (p) => ({ ...p, closed: false, closedAt: undefined }));
+/** Renames keep the old name when the new one is blank. */
+export const renameProblem = (ps: Problem[], pid: Id, title: string) =>
+  title.trim() ? mapProblem(ps, pid, (p) => ({ ...p, title: title.trim() })) : ps;
+export const deleteProblem = (ps: Problem[], pid: Id) => ps.filter((p) => p.id !== pid);
+export const renamePart = (ps: Problem[], pid: Id, partId: Id, name: string) =>
+  name.trim() ? mapProblem(ps, pid, (p) => mapPart(p, partId, (pt) => ({ ...pt, name: name.trim() }))) : ps;
+/** Removes the part with its solution and all its actions. */
+export const deletePart = (ps: Problem[], pid: Id, partId: Id) =>
+  mapProblem(ps, pid, (p) => ({ ...p, parts: p.parts.filter((pt) => pt.id !== partId) }));
 export const saveLesson = (ps: Problem[], pid: Id, lesson: string) => mapProblem(ps, pid, (p) => ({ ...p, lesson }));
 
 /** Alert chip presets used on the Action screen. */

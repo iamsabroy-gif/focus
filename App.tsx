@@ -74,12 +74,17 @@ export default function App() {
         onAddAction={(partId, t) => update((ps) => M.addAction(ps, p.id, partId, t))}
         onToggle={(aid) => update((ps) => M.toggleAction(ps, aid))}
         onOpenAction={(aid) => go({ screen: 'action', aid })}
-        onClose={() => { update((ps) => M.closeProblem(ps, p.id)); replace({ screen: 'solved', pid: p.id }); }} />
+        onClose={() => { update((ps) => M.closeProblem(ps, p.id)); replace({ screen: 'solved', pid: p.id }); }}
+        onRename={(t) => update((ps) => M.renameProblem(ps, p.id, t))}
+        onDelete={() => { setStack([{ screen: 'home' }]); update((ps) => M.deleteProblem(ps, p.id)); }}
+        onRenamePart={(partId, name) => update((ps) => M.renamePart(ps, p.id, partId, name))}
+        onDeletePart={(partId) => update((ps) => M.deletePart(ps, p.id, partId))} />
     );
     else body = (
       <Solved problem={p} onLesson={(t) => update((ps) => M.saveLesson(ps, p.id, t))}
         onReopen={() => { update((ps) => M.reopenProblem(ps, p.id)); replace({ screen: 'problem', pid: p.id }); }}
-        onDone={() => setStack([{ screen: 'home' }])} />
+        onDone={() => setStack([{ screen: 'home' }])}
+        onDelete={() => { setStack([{ screen: 'home' }]); update((ps) => M.deleteProblem(ps, p.id)); }} />
     );
   } else if (nav.screen === 'action') {
     const f = findAction(problems, nav.aid)!;
