@@ -1,6 +1,6 @@
 // Small shared building blocks for every screen, styled from theme.ts tokens.
 import React from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleProp, Text, TextInput, TextInputProps, TextProps, TextStyle, View, ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Pressable, StyleProp, Text, TextInput, TextInputProps, TextProps, TextStyle, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { T, type as ty, radius, size, space } from '../theme';
@@ -25,7 +25,9 @@ export function Txt({ v = 'body', c = T.text, style, ...rest }: TextProps & { v?
 export function Screen({ children }: { children: React.ReactNode }) {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: T.bg }} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      {/* 'padding' on Android too: the app draws edge-to-edge there, so the window no longer
+          resizes for the keyboard and the input bar would sit underneath it. */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         {children}
       </KeyboardAvoidingView>
     </SafeAreaView>
