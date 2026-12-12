@@ -97,3 +97,9 @@ export function alertPreset(kind: 'in1h' | 'tonight' | 'tomorrow' | 'off', now =
   if (kind === 'tomorrow') { t.setDate(t.getDate() + 1); t.setHours(9, 0, 0, 0); }
   return t.toISOString();
 }
+
+// rename / delete (deleting drops every action under it; alerts.sync cancels their reminders)
+export const renameProblem = (ps: Problem[], pid: Id, title: string) => mapProblem(ps, pid, (p) => ({ ...p, title }));
+export const deleteProblem = (ps: Problem[], pid: Id) => ps.filter((p) => p.id !== pid);
+export const renamePart = (ps: Problem[], pid: Id, partId: Id, name: string) => mapProblem(ps, pid, (p) => mapPart(p, partId, (pt) => ({ ...pt, name })));
+export const deletePart = (ps: Problem[], pid: Id, partId: Id) => mapProblem(ps, pid, (p) => ({ ...p, parts: p.parts.filter((pt) => pt.id !== partId) }));

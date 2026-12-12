@@ -46,6 +46,16 @@ assert.equal(ps[0].closed, true);
 ps = M.reopenProblem(ps, pid);
 assert.equal(ps[0].closed, false); assert.equal(ps[0].closedAt, undefined);
 
+// rename / delete
+ps = M.renameProblem(ps, pid, 'Learn Italian');
+ps = M.renamePart(ps, pid, partId, 'Words');
+assert.equal(ps[0].title, 'Learn Italian'); assert.equal(ps[0].parts[0].name, 'Words');
+ps = M.addProblem(ps, 'Other');
+ps = M.deletePart(ps, pid, partId);
+assert.equal(ps[0].parts.length, 0); assert.equal(M.alerts(ps).length, 0);
+ps = M.deleteProblem(ps, pid);
+assert.deepEqual(ps.map((p) => p.title), ['Other']);
+
 // time labels
 const base = new Date(2026, 11, 12, 10, 0);
 assert.equal(when(new Date(2026, 11, 12, 18, 0).toISOString(), base), 'Today 6 PM');
